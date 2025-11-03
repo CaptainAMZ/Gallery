@@ -1,35 +1,14 @@
-// components/Modal.tsx
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { ModalProps } from './Modal.types';
+import { useModal } from '@/src/hooks/useModal';
 
 const Modal: React.FC<ModalProps> = (props) => {
   const { onClose, children } = props;
 
-  const router = useRouter();
   const modalRef = useRef<HTMLDivElement>(null);
-
-  const close = useCallback(() => {
-    onClose?.();
-    router.back();
-  }, [onClose, router]);
-
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [close]);
-
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, []);
+  const { close } = useModal({ onClose });
 
   return (
     <div

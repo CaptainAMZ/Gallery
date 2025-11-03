@@ -1,5 +1,5 @@
 import { getGalleryImages } from '@/src/services/getGalleryImages';
-import Gallery from '../components/gallery';
+import Gallery from '../components/Gallery';
 
 export const revalidate = 3600;
 
