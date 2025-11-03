@@ -11,13 +11,12 @@ const ImageDetails: React.FC<ImageDetailsProps> = async (props) => {
     <>
       <div className="relative h-64 w-full overflow-hidden bg-gray-100 md:h-full">
         <Image
-          preload
+          priority
           src={image.src}
           alt={image.alt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover"
-          priority
         />
       </div>
 
