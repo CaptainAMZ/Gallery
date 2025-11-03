@@ -1,26 +1,247 @@
 @import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Colors */
+  --color-bg: rgb(249 250 251); /* gray-50 */
+  --color-bg-dark: rgb(17 24 39); /* gray-900 */
+  --color-surface: rgb(255 255 255);
+  --color-surface-dark: rgb(31 41 55);
+  --color-border: rgb(229 231 235);
+  --color-border-dark: rgb(55 65 81);
+
+  --color-text: rgb(17 24 39);
+  --color-text-dark: rgb(243 244 246);
+  --color-muted: rgb(107 114 128);
+  --color-muted-dark: rgb(156 163 175);
+
+  /* Brand palette */
+  --color-primary: rgb(59 130 246); /* blue-500 */
+  --color-primary-dark: rgb(37 99 235);
+  --color-accent: rgb(245 158 11); /* amber-500 */
+  --color-accent-dark: rgb(217 119 6);
+  --color-success: rgb(34 197 94);
+  --color-error: rgb(239 68 68);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Poppins', var(--font-sans);
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Transitions */
+  --duration-fast: 150ms;
+  --duration-default: 250ms;
+  --duration-slow: 400ms;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-padding: 1rem;
+  --max-content: 1280px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.transition-fast {
+  transition-duration: var(--duration-fast);
+}
+.transition-default {
+  transition-duration: var(--duration-default);
+}
+.transition-slow {
+  transition-duration: var(--duration-slow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.focus-ring {
+  @apply focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium shadow-sm transition-colors duration-200;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: white;
+}
+.btn-accent:hover {
+  background-color: var(--color-accent-dark);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text);
+}
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.card {
+  @apply bg-surface rounded-lg;
+  border: 1px solid;
+  border-color: var(--color-border);
+}
+.modal-backdrop {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm;
+}
+.modal-content {
+  @apply bg-surface w-full max-w-lg rounded-lg p-6 shadow-lg;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition:
+    background-color var(--duration-default) var(--ease-smooth),
+    color var(--duration-default) var(--ease-smooth);
+}
+
+html.dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: inherit;
+  color: inherit;
+  min-height: 100vh;
+}
+
+.dark {
+  /* Backgrounds */
+  --color-gray-50: var(--color-bg-dark);
+  --color-gray-100: var(--color-surface-dark);
+  --color-gray-800: var(--color-surface-dark);
+  --color-gray-900: var(--color-bg-dark);
+  --color-neutral-100: var(--color-surface);
+  --color-neutral-700: var(--color-surface-dark);
+  --color-neutral-800: var(--color-surface-dark);
+  --color-neutral-900: var(--color-bg-dark);
+
+  /* Text */
+  --color-gray-900: var(--color-text-dark);
+  --color-gray-600: var(--color-muted-dark);
+  --color-gray-500: var(--color-muted-dark);
+  --color-gray-400: var(--color-muted-dark);
+  --color-gray-100: var(--color-text-dark);
+  --color-white: var(--color-text-dark);
+  --color-black: var(--color-text);
+
+  /* Borders */
+  --color-gray-200: var(--color-border-dark);
+  --color-gray-700: var(--color-border-dark);
+}
+
+.bg-bg {
+  background-color: var(--color-bg);
+}
+.bg-surface {
+  background-color: var(--color-surface);
+}
+.text-main {
+  color: var(--color-text);
+}
+.text-muted {
+  color: var(--color-muted);
+}
+.border-line {
+  border-color: var(--color-border);
+}
+.shadow-card {
+  box-shadow: var(--shadow-md);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+.bg-primary {
+  background-color: var(--color-primary);
+}
+.hover\:bg-primary-dark:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.dark .bg-bg {
+  background-color: var(--color-bg-dark);
+}
+.dark .bg-surface {
+  background-color: var(--color-surface-dark);
+}
+.dark .text-main {
+  color: var(--color-text-dark);
+}
+.dark .text-muted {
+  color: var(--color-muted-dark);
+}
+.dark .border-line {
+  border-color: var(--color-border-dark);
+}
+.dark .shadow-card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.modal-backdrop {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm;
+}
+
+.modal-content {
+  @apply bg-surface w-full max-w-4xl overflow-hidden rounded-xl shadow-lg;
+  border: 1px solid;
+  border-color: var(--color-border);
+}
+
+.dark .modal-content {
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.3),
+    0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-in {
+  animation: modal-in 0.2s ease-out;
 }
